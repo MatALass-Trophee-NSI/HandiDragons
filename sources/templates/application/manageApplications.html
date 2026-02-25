@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devenir Bénévole ou Partenaire</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/application.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = "Gérer les applications" %}
+    {% include "htmlType/headerAdmin.html" %}
+
+    <h1 class="apAdmin-title">Gestion des candidatures</h1>
+
+    {% if error_message %}
+        <p class="error-message">{{ error_message }}</p>
+        <a href="{{ url_for('application.getApplications') }}" class="btn-return">Retour à la gestion des candidatures</a>
+    {% endif %}
+
+    {% if success_message %}
+        <p class="success-message">{{ success_message }}</p>
+        <a href="{{ url_for('application.getApplications') }}" class="btn-return">Retour à la gestion des candidatures</a>
+    {% endif %}
+
+    {% if applications %}
+        <table class="apAdmin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Numéro de téléphone</th>
+                    <th>Rôle</th>
+                    <th>Message</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                    <tr>
+                        <td>{{ app[0] }}</td>
+                        <td>{{ app[1] }}</td>
+                        <td>{{ app[2] }}</td>
+                        <td>{{ app[3] }}</td>
+                        <td>
+                            {% if app[4] == 3 %}
+                                Bénévole
+                            {% elif app[4] == 4 %}
+                                Partenaire
+                            {% endif %}
+                        </td>
+                        <td>{{ app[5] }}</td>
+                        <td>{{ app[6] }}</td>
+                        <td>
+                            <form method="POST" action="/admin/applications/{{ app[0] }}" class="apAdmin-form">
+                                <input type="hidden" name="status" value="accept">
+                                <button type="submit" class="apAdmin-button">Accepter</button>
+                            </form>
+                            <form method="POST" action="/admin/applications/{{ app[0] }}" class="apAdmin-form">
+                                <input type="hidden" name="status" value="reject">
+                                <button type="submit" class="apAdmin-button">Rejeter</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</body>
+</html>

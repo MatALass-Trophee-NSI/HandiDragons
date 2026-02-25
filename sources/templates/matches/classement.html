@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page classement - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/matches.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    {% set page_title = "Classement" %}
+    {% include "htmlType/header.html" %}
+
+    <main class="classement-container">
+        <div class="tri-container">
+            <h3>Tri par : </h3>
+            <a href="{{ url_for('matchs.displayClassement') }}?sort_by=points" class="tri-link">Points</a>
+            <a href="{{ url_for('matchs.displayClassement') }}?sort_by=joues" class="tri-link">Matchs Joués</a>
+            <a href="{{ url_for('matchs.displayClassement') }}?sort_by=gagnes" class="tri-link">Gagnés</a>
+            <a href="{{ url_for('matchs.displayClassement') }}?sort_by=perdus" class="tri-link">Perdus</a>
+            <a href="{{ url_for('matchs.displayClassement') }}?sort_by=nuls" class="tri-link">Nuls</a>
+        </div>
+
+        <table class="classement">
+            <thead>
+                <tr>
+                    <th>Position</th>
+                    <th>Équipe</th>
+                    <th>Points</th>
+                    <th>Matchs Joués</th>
+                    <th>Gagnés</th>
+                    <th>Perdus</th>
+                    <th>Nuls</th>
+                    <th>Bonus</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for stats in classement %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ stats[0] }}</td>
+                    <td>{{ stats[1] }}</td>
+                    <td>{{ stats[2] }}</td>
+                    <td>{{ stats[3] }}</td>
+                    <td>{{ stats[4] }}</td>
+                    <td>{{ stats[5] }}</td>
+                    <td>{{ stats[6] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualités - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/news.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = "Actualités" %}
+    {% include "htmlType/header.html" %}
+
+    <div class="news-container">
+        <h1 class="news-title">Actualités</h1>
+
+        {% if error_message %}
+            <div class="news-alert news-alert--error">
+                {{ error_message }}
+            </div>
+        {% elif news_list %}
+            <div class="news-list">
+                {% for news in news_list %}
+                    <div class="news-item">
+                        <a href="{{ url_for('news.newsDetail', id=news.id) }}">
+                            <h2 class="news-item-title">{{ news.title }}</h2>
+                        </a>
+                        <p class="news-item-date">Publié le : {{ news.created_at.strftime('%d/%m/%Y à %H:%M') }}</p>
+                        {% if news.image_base64 %}
+                            <a href="{{ url_for('news.newsDetail', id=news.id) }}">
+                                <img src="data:image/jpeg;base64,{{ news.image_base64 }}" alt="Image de l'actualité" class="news-item-image">
+                            </a>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>

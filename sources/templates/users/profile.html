@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/users.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = "Votre Profil" %}
+    {% include "htmlType/header.html" %}
+
+<div class="profile-container" style="margin-top: 200px;">
+    <h2>Profil de {{ prenom }} {{ nom }}</h2>
+    <p><strong>Prénom :</strong> {{ prenom }}</p>
+    <p><strong>Nom :</strong> {{ nom }}</p>
+    <p><strong>Email :</strong> {{ email }}</p>
+    <p class="profilEdit-link"><a href="/profil/modifier">Modifier le profil</a></p>
+
+    <p class="logout-link"><a href="/abonnement/resultats">Modifier l'abonnement aux résultats hebdomadaire</a></p>
+    <p class="logout-link"><a href="/abonnement/newsletter">Modifier l'abonnement à la newsletter</a></p>
+
+    <p class="logout-link"><a href="/deconnexion">Se déconnecter</a></p>
+</div>
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Dragons HandiSport. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

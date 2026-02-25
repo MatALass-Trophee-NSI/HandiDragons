@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Staff - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/teams.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = "Effectif de notre Staff" %}
+    {% include "htmlType/header.html" %}
+
+    <main>
+        <section class="staff-container">
+            <h2>Notre Staff</h2>
+            <div class="staff-members">
+                {% for staffMember in staff %}
+                    <div class="staff-member">
+                        <a href="{{ url_for('teams.staffProfile', staffId=staffMember.id) }}">
+                            {% if staffMember.image_base64 %}
+                                <img src="data:image/jpeg;base64,{{ staffMember.image_base64 }}" alt="{{ staffMember.name }}" class="staff-photo">
+                            {% else %}
+                                <img src="/images/Inconnu.png" alt="Image par défaut" class="staff-photo">
+                            {% endif %}
+                        </a>
+                        <p class="staff-name">
+                            {{ staffMember.name }} <br>
+                            <span class="staff-role">{{ staffMember.role }}</span>
+                            <a href="{{ staffMember.instagram }}" target="_blank" class="social-icon">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="{{ staffMember.facebook }}" target="_blank" class="social-icon">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="{{ staffMember.twitter }}" target="_blank" class="social-icon">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </p>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Dragons HandiSport. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

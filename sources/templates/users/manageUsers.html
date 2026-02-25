@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Utilisateurs - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/users.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+{% set page_title = "Interface Utilisateurs" %}
+    {% include "htmlType/headerAdmin.html" %}
+
+    <div class="filter-container">
+        <form class="user-filter-form" action="/admin/liste/utilisateur" method="POST">
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" name="newsletter">
+                </label>
+                <label for="newsletter">Utilisateur demandant la Newsletter</label>
+            </div>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" name="resultat">
+                </label>
+                <label for="resultat">Utilisateur demandant les Résultats</label>
+            </div>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" name="droits">
+                </label>
+                <label for="droits">Afficher tous les admins/owners</label>
+            </div>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" name="nom">
+                </label>
+                <label for="nom">Ranger les noms par ordre alphabétique</label>
+            </div>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" name="mail">
+                </label>
+                <label for="mail">Ranger les emails par ordre alphabétique</label>
+            </div>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" name="all">
+                </label>
+                <label for="all">Afficher tous les utilisateurs</label>
+            </div>
+            <input type="submit" class="submit-button" value="Filtrer">
+        </form>
+    </div>
+
+    <table class="user-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Prénom</th>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Newsletter</th>
+                <th>Results</th>
+                <th>Droits</th>
+                <th>Supprimer</th>
+                {% if session.get("role") == 2 %}
+                    <th>Admin</th>
+                {% endif %}
+            </tr>
+        </thead>
+
+        {% for utilisateur in utilisateurs %}
+            <tr>
+                <td>{{ utilisateur[0] }}</td>
+                <td>{{ utilisateur[1] }}</td>
+                <td>{{ utilisateur[2] }}</td>
+                <td>{{ utilisateur[3] }}</td>
+                <td>
+                    {% if utilisateur[4] == 1 %}oui
+                    {% else %}non
+                    {% endif %}
+                </td>
+                <td>
+                    {% if utilisateur[5] == 1 %}oui
+                    {% else %}non
+                    {% endif %}
+                </td>
+                <td>
+                    {% set role = role.get(utilisateur[3], {'admin': 0, 'owner': 0}) %}
+                    {% if role.admin and role.owner %}
+                        Admin, Owner
+                    {% elif role.admin %}
+                        Admin
+                    {% elif role.owner %}
+                        Owner
+                    {% else %}
+                        Aucun
+                    {% endif %}
+                </td>
+                {% if role.owner %}
+                    <td>
+                        <input type="submit" class="submit-button" value="Impossible à supprimer">
+                    </td>
+                {% else %}
+                    <td>
+                        <form action='/admin/supprimer/utilisateur/confirmation/{{ utilisateur[0] }}' method='GET'>
+                            <input type="submit" class="submit-button" value="Supprimer">
+                        </form>
+                    </td>
+                {% endif %}
+
+                {% if session.get("role") == 2 %}
+                    <td>
+                        <form action='/admin/ajouter/admin/{{ utilisateur[3] }}' method='POST'>
+                            <input type="submit" class="submit-button" value='{% if role.admin %}Retirer admin{% else %}Définir admin{% endif %}'>
+                        </form>
+                    </td>
+                {% endif %}
+            </tr>
+        {% endfor %}
+    </table>
+</body>
+
+</html>

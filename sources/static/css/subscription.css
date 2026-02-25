@@ -1,0 +1,120 @@
+.newsletter-Edit-container {
+    text-align: center;
+    max-width: 600px;
+    margin: 150px auto;
+    padding: 20px;
+    background-color: var(--text-color);
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.formulaire-newsletter {
+    background-color: #f9f9f9;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 700px;
+    margin: 40px auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    font-family: 'Maven Pro', sans-serif;
+}
+
+.formulaire-newsletter h2 {
+    font-size: 24px;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.input-email,
+.input-sujet,
+.textarea-contenu,
+.input-fichier {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    background-color: #fff;
+    color: #333;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-email:focus,
+.input-sujet:focus,
+.textarea-contenu:focus,
+.input-fichier:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 8px rgba(0, 32, 101, 0.4);
+}
+
+.bouton-envoyer {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    padding: 14px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    width: 100%;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.bouton-envoyer:hover {
+    background-color: var(--primary-color);
+}
+
+.newsletter-inscription {
+    background-color: #f9f9f9;
+    padding: 40px;
+    text-align: center;
+    border-radius: 8px;
+    margin: 20px auto;
+    max-width: 600px;
+}
+
+.newsletter-inscription h2 {
+    font-family: 'Maven Pro', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.newsletter-inscription .newsletter-form {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+
+.newsletter-inscription .newsletter-form input {
+    padding: 10px;
+    margin: 10px 0;
+    width: 80%;
+    max-width: 400px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    outline: none;
+}
+
+.newsletter-inscription .newsletter-form button {
+    padding: 12px 20px;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 80%;
+    max-width: 400px;
+}
+
+.newsletter-inscription .newsletter-form button:hover {
+    background-color: #2d4772;
+}

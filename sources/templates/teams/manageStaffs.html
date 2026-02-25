@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gérer le staff - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/teams.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    {% set page_title = "Gérer le staff" %}
+    {% include "htmlType/headerAdmin.html" %}
+
+    <div class="playersedit-container">
+        <h1>Modifier les staffs</h1>
+
+        <table class="playersedit-table">
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Nom</th>
+                    <th>Instagram</th>
+                    <th>Facebook</th>
+                    <th>Twitter</th>
+                    <th>Rôle</th>
+                    <th>Date de naissance</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for staff in staffs %}
+                <tr>
+                    <td>
+                        {% if staff.image_base64 %}
+                            <img src="data:image/jpeg;base64,{{ staff.image_base64 }}" alt="{{ staff.name }}" class="staff-photo">
+                        {% else %}
+                            <img src="/images/Inconnu.png" alt="Image par défaut" class="staff-photo">
+                        {% endif %}
+                    </td>
+                    <form action="{{ url_for('teams.editStaff') }}" method="POST">
+                        <input type="hidden" name="staffId" value="{{ staff.id }}">
+
+                        <td><input type="text" name="name" value="{{ staff.name }}" class="playersedit-input"></td>
+                        <td><input type="text" name="instagram" value="{{ staff.instagram }}" class="playersedit-input"></td>
+                        <td><input type="text" name="facebook" value="{{ staff.facebook }}" class="playersedit-input"></td>
+                        <td><input type="text" name="twitter" value="{{ staff.twitter }}" class="playersedit-input"></td>
+                        <td><input type="text" name="role" value="{{ staff.role }}" class="playersedit-input"></td>
+                        <td><input type="date" name="birthday" value="{{ staff.birthday }}" class="playersedit-input"></td>
+
+                        <td>
+                            <button type="submit" class="playersedit-save">💾 Sauvegarder</button>
+                        </td>
+                    </form>
+                    <td>
+                        <form action="{{ url_for('teams.editStaff') }}" method="POST">
+                            <input type="hidden" name="staffId" value="{{ staff.id }}">
+                            <input type="hidden" name="delete" value="true">
+                            <button type="submit" class="playersedit-delete">🗑️ Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Dragons HandiSport. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

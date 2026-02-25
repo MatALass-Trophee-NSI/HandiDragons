@@ -1,0 +1,273 @@
+:root {
+    --primary-color: #002065;
+    --secondary-color: #3e5991;
+    --text-color: white;
+}
+
+@font-face {
+    font-family: 'TTKnickerbockers';
+    src: url('/static/fonts/Knickerbockers.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Geometos';
+    src: url('/static/fonts/Geometos.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+    font-family: 'Maven Pro', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+h2 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+header {
+    background-color: var(--primary-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding: 35px;
+}
+
+.dragon-title {
+    font-size: 70px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--text-color);
+    font-family: 'TTKnickerbockers', sans-serif;
+    font-weight: bold;
+    line-height: 1;
+    margin-bottom: 0;
+    margin-top: -5px;
+}
+
+.logo-container {
+    position: absolute;
+    left: 50px;
+    top: 5px;
+    transform: translate(0, 0);
+    text-align: left;
+}
+
+.logo {
+    height: 120px;
+    transition: transform 0.3s;
+}
+
+.logo:hover {
+    transform: scale(1.1);
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 100px;
+    position: relative;
+}
+
+nav li {
+    position: relative;
+}
+
+nav a {
+    color: var(--primary-color);
+    font-family: 'Geometos', sans-serif;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.8rem;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--secondary-color);
+    text-decoration: underline;
+}
+
+nav .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #fff;
+    list-style: none;
+    margin: 0;
+    padding: 10px 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+nav .dropdown-menu li {
+    padding: 5px 20px;
+    white-space: nowrap;
+}
+
+nav .dropdown-menu li a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 1.6rem;
+    transition: color 0.3s ease;
+}
+
+nav .dropdown-menu li a:hover {
+    color: var(--secondary-color);
+}
+
+nav .dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+nav .dropdown-toggle {
+    cursor: pointer;
+    padding-right: 10px;
+}
+
+nav .dropdown-toggle i.fas.fa-caret-down {
+    margin-left: 5px;
+}
+
+footer {
+    background-color: var(--primary-color);
+    padding: 40px 0;
+    text-align: center;
+    color: white;
+    margin-top: auto;
+}
+
+.footer-content h3 {
+    font-family: 'Maven Pro', sans-serif;
+    font-size: 32px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid white;
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+.sponsors-logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.sponsor-logo {
+    width: 120px;
+    height: auto;
+    transition: transform 0.3s;
+}
+
+.sponsor-logo:hover {
+    transform: scale(1.1);
+}
+
+.error-message p {
+    margin: 0;
+}
+
+.success-message {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 20px;
+    font-weight: bold;
+    text-align: center;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.success-message p {
+    margin: 0;
+}
+
+.presentation-section {
+    padding: 20px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    margin: 20px;
+}
+
+.presentation-section .content-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.presentation-section h1 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.presentation-section p {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.popup {
+    position: fixed;
+    margin-top: 350px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.popup form {
+    margin-top: 10px;
+}
+
+.popup select, .popup button {
+    padding: 5px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+}
+
+.popup button {
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+}
+
+.popup button:hover {
+    background-color: #0056b3;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+
+
+
+
+
+

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Admin - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/styleAdmin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    {% set page_title = "Interface Admin" %}
+    {% include "htmlType/header.html" %}
+
+    <div class="boutons">
+        <a href="/admin/liste/utilisateur">
+            <button class="btn">Gestion des utilisateurs</button>
+        </a>
+        <a href="/admin/messages">
+            <button class="btn">Gestion des messages</button>
+        </a>
+        <a href="/admin/applications">
+            <button class="btn">Gestion des demandes</button>
+        </a>
+        <a href="/admin/match/ajouter">
+            <button class="btn">Ajouter un match</button>
+        </a>
+        <a href="/admin/matchs/modifier">
+            <button class="btn">Modifier un match</button>
+        </a>
+        <a href="/admin/equipe/ajouter">
+            <button class="btn">Ajouter une équipe</button>
+        </a>
+        <a href="/admin/galerie">
+            <button class="btn">Gestion de la galerie</button>
+        </a>
+        <a href="/admin/equipes">
+            <button class="btn">Gestion de l'équipe</button>
+        </a>
+        <a href="admin/ajouter/sponsor">
+            <button class="btn">Gestion des sponsors</button>
+        </a>
+        <a href="admin/envoyer/email">
+            <button class="btn">Envoie d'un email</button>
+        </a>
+        <a href="admin/applications">
+            <button class="btn">Envoie d'un email</button>
+        </a>
+    </div>
+</body>
+</html>

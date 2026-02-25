@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier des messages - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/message.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = "Modifier les messages" %}
+    {% include "htmlType/headerAdmin.html" %}
+
+    <form method="POST" class="form-messages-edit">
+        {% for messageType, frenchMessage, englishMessage in messages %}
+            <div>
+                <label>{{ messageType }} (Français)</label>
+                <label>
+                    <textarea name="message_fr_{{ messageType }}" rows="3">{{ frenchMessage }}</textarea>
+                </label>
+            </div>
+            <div>
+                <label>{{ messageType }} (Anglais)</label>
+                <label>
+                    <textarea name="message_en_{{ messageType }}" rows="3">{{ englishMessage }}</textarea>
+                </label>
+            </div>
+            <div class="actions">
+                <button type="submit" name="update" value="{{ messageType }}">Enregistrer</button>
+                <button type="submit" name="delete" value="{{ messageType }}" class="delete-button" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce message ?');">Supprimer</button>
+            </div>
+        {% endfor %}
+    </form>
+
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Dragons HandiSport. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>

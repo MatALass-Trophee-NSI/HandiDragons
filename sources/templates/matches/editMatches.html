@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des matchs - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/matches.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    {% set page_title = "Gestion des matchs" %}
+    {% include "htmlType/header.html" %}
+
+    <div class="matches-admin-container">
+        <form method="POST">
+            <table class="matches-table">
+                <thead>
+                    <tr>
+                        <th>Équipe 1</th>
+                        <th>Équipe 2</th>
+                        <th>Score</th>
+                        <th>Date</th>
+                        <th>Heure de début</th>
+                        <th>Heure de fin</th>
+                        <th>Lieu</th>
+                        <th>Afficher (0 = Non, 1 = Oui)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for match in matchs %}
+                    <tr>
+                        <td><input type="text" name="team1_{{ match[0] }}" value="{{ match[1] }}" required></td>
+                        <td><input type="text" name="team2_{{ match[0] }}" value="{{ match[2] }}" required></td>
+                        <td><input type="text" name="score_{{ match[0] }}" value="{{ match[3] }}" required></td>
+                        <td><input type="date" name="date_{{ match[0] }}" value="{{ match[4] }}" required></td>
+                        <td><input type="time" name="startTime_{{ match[0] }}" value="{{ match[5] }}" required></td>
+                        <td><input type="time" name="endTime_{{ match[0] }}" value="{{ match[6] }}" required></td>
+                        <td><input type="text" name="place_{{ match[0] }}" value="{{ match[7] }}" required></td>
+                        <td><input type="text" name="show_{{ match[0] }}" value="{{ match[9] }}" required></td>
+
+                        <td class="actions-column">
+                            <button type="submit" name="update" value="{{ match[0] }}" class="btn-update">Modifier</button>
+                            <form action="{{ url_for('matchs.deleteMatch', matchId=match[0]) }}" method="POST" class="delete-form" style="display:inline;">
+                                <button type="submit" class="btn-delete">Supprimer</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </form>
+    </div>
+
+</body>
+</html>

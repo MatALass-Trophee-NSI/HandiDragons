@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualités - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/news.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = news_detail.title %}
+    {% include "htmlType/header.html" %}
+
+<main>
+    <section class="news-detail-container">
+        {% if error_message %}
+            <div class="news-alert news-alert--error">
+                {{ error_message }}
+            </div>
+        {% else %}
+            <article class="news-detail">
+                    <h2 class="news-title">{{ news_detail.title }}</h2>
+                    <time class="news-date" datetime="{{ news_detail.created_at }}">
+                        Publiée le : {{ news_detail.created_at.strftime('%d %B %Y à %H:%M') }}
+                    </time>
+                {% if news_detail.image_base64 %}
+                    <a class="news-image-container">
+                        <img src="data:image/jpeg;base64,{{ news_detail.image_base64 }}" alt="Image de l'actualité" class="news-image">
+                    </a>
+                {% endif %}
+
+                <div class="news-content">
+                    <p>{{ news_detail.content }}</p>
+                </div>
+            </article>
+        {% endif %}
+    </section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+La structure du projet est la suivante :
+
+- main.py  ---> Fichier principal du projet
+- utils.py ---> Fichier contenant des fonctions utilitaires
+
+- managers
+    - routes_manager.py ---> Fichier contenant la gestion des routes du site
+
+-routes
+    - admin.py ---> Fichier contenant la route des pages d'administration
+    - application.py ---> Fichier contenant la route de la page de l'application
+    - gallery.py ---> Fichier contenant la route de la page de la galerie
+    - home.py ---> Fichier contenant la route de la page d'accueil
+    - matchs.py ---> Fichier contenant la route de la page des matchs
+    - messages.py ---> Fichier contenant la route de la page des messages (pour les admins)
+    - news.py ---> Fichier contenant des fonctions pour créer une news sur la page des nouvelles
+    - subscribtion.py ---> Fichier contenant la route de la page d'inscription aux abonnements
+    - team.py ---> Fichier contenant la route de la page de l'équipe
+    - users.py ---> Fichier contenantdes fonctions pour la gestion des utilisateurs (inscription, connexion, déconnexion....)
+
+- templates ---> Dossier contenant les templates HTML
+- static ---> Dossier contenant les fichiers statiques (CSS, fonts, images...)
+- project_infos ---> Dossier contenant des informations sur le projet

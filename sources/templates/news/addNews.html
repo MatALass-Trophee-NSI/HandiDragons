@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter une actualités - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/news.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = "Ajouter une actualités" %}
+    {% include "htmlType/headerAdmin.html" %}
+
+    <div class="addnews-container">
+        <h1 class="addnews-title">Ajouter une News</h1>
+
+            {% if success_message %}
+            <p class="success-message">{{ success_message }}</p>
+            {% endif %}
+
+            {% if error_message %}
+            <p class="error-message">{{ error_message }}</p>
+            {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            <div class="addnews-formgroup">
+                <label for="title" class="addnews-label">Titre de la News</label>
+                <input type="text" id="title" name="title" class="addnews-input" required>
+            </div>
+
+            <div class="addnews-formgroup">
+                <label for="content" class="addnews-label">Contenu de la News</label>
+                <textarea id="content" name="content" class="addnews-textarea" required></textarea>
+            </div>
+
+            <div class="addnews-formgroup">
+                <label for="image" class="addnews-label">Image (facultatif)</label>
+                <input type="file" id="image" name="image" class="addnews-fileinput">
+            </div>
+
+            <button type="submit" class="addnews-button">Ajouter</button>
+        </form>
+    </div>
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Dragons HandiSport. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>

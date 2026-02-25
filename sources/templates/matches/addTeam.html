@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter une équipe - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/matches.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    {% set page_title = "Ajouter une équipe" %}
+    {% include "htmlType/headerAdmin.html" %}
+
+    <main class="add-team-container">
+        <h2>Ajouter une Équipe</h2>
+
+        {% if error_message %}
+        <div class="alert alert-error">{{ error_message }}</div>
+        {% endif %}
+
+        {% if success_message %}
+        <div class="alert alert-success">{{ success_message }}</div>
+        {% endif %}
+
+        <form action="/admin/equipe/ajouter" method="POST" class="add-team-form">
+            <label for="name">Nom de l'équipe</label>
+            <input type="text" id="name" name="name" placeholder="Nom de l'équipe" required>
+
+            <button type="submit">Ajouter l'équipe</button>
+        </form>
+    </main>
+</body>
+</html>

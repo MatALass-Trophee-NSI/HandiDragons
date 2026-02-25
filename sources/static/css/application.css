@@ -1,0 +1,133 @@
+.application-section {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.application-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.application-description {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.application-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.application-form label {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.application-form input,
+.application-form select,
+.application-form textarea {
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.application-form textarea {
+    resize: vertical;
+}
+
+.application-form button {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    padding: 15px;
+    font-size: 18px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.application-form button:hover {
+    background-color: var(--secondary-color);
+}
+
+.consent-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.consent-container input {
+    margin-right: 10px;
+}
+
+table.apAdmin-table {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: center;
+    padding: 10px;
+}
+
+th {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+tr:hover {
+    background-color: #e6e6e6;
+}
+
+button.apAdmin-button {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 5px;
+    font-size: 14px;
+}
+
+button.apAdmin-button:hover {
+    background-color: #2c4787;
+}
+
+form.apAdmin-form {
+    display: inline;
+    margin: 0;
+}
+
+.btn-return {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 15px;
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    text-decoration: none;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-return:hover {
+    background-color: var(--secondary-color);
+}

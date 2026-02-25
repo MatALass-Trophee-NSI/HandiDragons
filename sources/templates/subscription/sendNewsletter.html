@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Envoie de la newsletter - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/subscription.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+    {% set page_title = "Envoyer la Newsletter" %}
+    {% include "htmlType/headerAdmin.html" %}
+
+    <main class="flex">
+        <form class="formulaire-newsletter" action="{{ url_for('subscription.sendNewsLetter') }}" method="POST" enctype="multipart/form-data">
+            <h2>Envoyer la Newsletter</h2>
+
+            {% if success %}
+                <div class="success-message">Newsletter envoyée avec succès !</div>
+            {% elif error %}
+                <div class="error-message">{{ error }}</div>
+            {% endif %}
+
+            <label for="contenu">Contenu de la Newsletter :</label><br>
+            <textarea id="contenu" name="contenu" class="textarea-contenu" rows="6" placeholder="Écrivez votre message ici..." required></textarea><br>
+
+            <label for="fichier">Ajouter un fichier (optionnel) :</label><br>
+            <input type="file" class="input-fichier" name="fichier" placeholder="Ajouter un fichier"><br>
+
+            <button type="submit" class="bouton-envoyer">Envoyer</button>
+        </form>
+    </main>
+
+</body>
+</html>

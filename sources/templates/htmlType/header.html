@@ -1,0 +1,59 @@
+<header>
+    <div class="header-container">
+        <h3 class="dragon-title">{{ page_title }}</h3>
+        <div class="logo-container">
+            <a href="/accueil">
+                <img src="/static/images/Logo.png" alt="Logo du site" class="logo">
+            </a>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <ul>
+        <li class="dropdown">
+            <a href="#" class="dropdown-toggle"><i class="fas fa-home"></i> PRESENTATION</a>
+            <ul class="dropdown-menu">
+                <li><a href="/accueil">Le Club</a></li>
+                <li><a href="/presentation">Le Para Rugby XIII</a></li>
+            </ul>
+        </li>
+        <li class="dropdown">
+            <a href="#" class="dropdown-toggle"><i class="fas fa-newspaper"></i> NEWS</a>
+            <ul class="dropdown-menu">
+                <li><a href="/actualites">Actus</a></li>
+                <li><a href="/galerie">Galerie</a></li>
+            </ul>
+        </li>
+        <li class="dropdown">
+            <a href="#" class="dropdown-toggle"><i class="fas fa-trophy"></i> COMPETITION</a>
+            <ul class="dropdown-menu">
+                <li><a href="/classement">Classement</a></li>
+                <li><a href="/matchs">Calendrier / Résultats</a></li>
+            </ul>
+        </li>
+
+        <li><a href="/equipes"><i class="fas fa-users"></i> EFFECTIF</a></li>
+        <li class="dropdown">
+            <a href="#" class="dropdown-toggle"><i class="fas fa-user"></i> DEVENIR HANDI DRAGON</a>
+            <ul class="dropdown-menu">
+                <li><a href="/devenez_dragon">Devenez dragon</a></li>
+                <li><a href="/profil">Profil</a></li>
+            </ul>
+        </li>
+
+        {% if session.get("role") == 1 or session.get("role") == 2 %}
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle"><i class="fas fa-shield-alt"></i> Admin</a>
+                <ul class="dropdown-menu">
+                    <li><a href="/admin">Interface Admin</a></li>
+                    <li><a href="/gestionUtilisateurs">Gestion utilisateurs</a></li>
+                </ul>
+            </li>
+        {% endif %}
+
+        {% if session.get('email') %}
+        <li><a href="/deconnexion"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+        {% endif %}
+    </ul>
+</nav>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/application.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = "Application" %}
+    {% include "htmlType/header.html" %}
+
+    <main>
+
+        <div class="title-container">
+            <h1 class="main-title">Devenir Bénévole ou Partenaire</h1>
+        </div>
+            {% if success_message %}
+                <p class="success-message">{{ success_message }}</p>
+            {% endif %}
+
+            {% if error_message %}
+                <p class="error-message">{{ error_message }}</p>
+            {% endif %}
+         <section class="application-section">
+            <h2 class="application-title">Rejoignez notre équipe !</h2>
+            <p class="application-description">Que vous souhaitiez offrir de votre temps en tant que bénévole ou soutenir notre club en tant que partenaire, nous sommes ravis de vous accueillir dans la famille des Dragons HandiSport !</p>
+
+            <form action="/application" method="POST" class="application-form">
+                <label for="phone">Téléphone :</label>
+                <input type="tel" id="phone" name="phone">
+
+                <label for="role">Je souhaite :</label>
+                <select id="role" name="role" required>
+                    <option value="3">Devenir Bénévole</option>
+                    <option value="4">Devenir Partenaire</option>
+                </select>
+
+                <label for="message">Votre message :</label>
+                <textarea id="message" name="message" rows="5" placeholder="Dites-nous en plus sur votre motivation ou vos attentes..."></textarea>
+
+                <div class="consent-container">
+                    <input type="checkbox" id="consent" name="consent" required>
+                    <label for="consent">J'accepte les <a href="/conditions">conditions générales</a> et la <a href="/confidentialite">politique de confidentialité</a>.</label>
+                </div>
+
+                <button type="submit" class="submit-button">Envoyer ma demande</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Dragons HandiSport. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

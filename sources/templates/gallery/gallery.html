@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/gallery.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = "Galerie" %}
+    {% include "htmlType/header.html" %}
+
+    <main>
+        <section class="gallery-container">
+            <h2>Galerie</h2>
+            <div class="gallery">
+                {% for image in images %}
+                <a href="#img{{ loop.index }}" class="gallery-item">
+                    <img src="data:image/jpeg;base64,{{ image.image_base64 }}" alt="Image de la galerie">
+                </a>
+                <div id="img{{ loop.index }}" class="modal">
+                    <div class="modal-content">
+                        <a href="#" class="close">&times;</a>
+                        <img src="data:image/jpeg;base64,{{ image.image_base64 }}" alt="Image agrandie">
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Dragons HandiSport. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

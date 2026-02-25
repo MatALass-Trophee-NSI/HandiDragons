@@ -1,0 +1,198 @@
+.form-modifier-messages {
+    background-color: var(--secondary-color);
+    padding: 50px;
+    border-radius: 16px;
+    max-width: 800px;
+    margin: 100px auto;
+    color: var(--text-color);
+    font-size: 1.5rem;
+}
+
+.form-modifier-messages label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-modifier-messages select {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    background-color: white;
+    color: var(--primary-color);
+}
+
+.form-modifier-messages button {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.form-modifier-messages button:hover {
+    background-color: var(--secondary-color);
+}
+.form-messages-edit {
+    background-color: var(--primary-color);
+    padding: 20px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 600px;
+    max-height: 50%;
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    box-sizing: border-box;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    overflow-y: auto;
+}
+
+.form-messages-edit div {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.form-messages-edit label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.form-messages-edit textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid var(--secondary-color);
+    border-radius: 4px;
+    resize: horizontal;
+    min-height: 150px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.form-messages-edit button {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.form-messages-edit button:hover {
+    background-color: var(--secondary-color);
+}
+
+.form-messages-edit a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    margin-top: 10px;
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--text-color);
+    border-radius: 4px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.form-messages-edit a:hover {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    transform: translateY(-2px);
+    }
+
+.form-messages-edit a:active {
+    transform: translateY(2px);
+}
+
+.add-message {
+    max-width: 600px;
+    padding: 40px;
+    background-color: var(--text-color);
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    box-sizing: border-box;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.add-message label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.add-message input[type="text"],
+.add-message textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: 'Maven Pro', sans-serif;
+}
+
+.add-message textarea {
+    resize: vertical;
+}
+
+.add-message button[type="submit"] {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    border: none;
+    padding: 12px 15px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s ease;
+}
+
+.add-message button[type="submit"]:hover {
+    background-color: var(--secondary-color);
+}
+
+.add-message a {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 1rem;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.add-message a:hover {
+    text-decoration: underline;
+}
+
+.delete-button {
+    background-color: #d9534f;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background-color: #c9302c;
+}

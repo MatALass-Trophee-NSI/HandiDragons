@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des messages - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/message.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    {% set page_title = "Gestion des messages" %}
+    {% include "htmlType/headerAdmin.html" %}
+
+    <form method="POST" class="form-modifier-messages">
+        <label for="tableName">Catégorie :</label>
+        <select name="tableName" id="tableName" required>
+            <option value="" disabled selected>-- Sélectionnez une catégorie --</option>
+            {% for table in tableNames %}
+            <option value="{{ table }}">{{ table }}</option>
+            {% endfor %}
+        </select>
+
+        <fieldset>
+            <legend>Action :</legend>
+            <label>
+                <input type="radio" name="actionType" value="edit" required> Modifier
+            </label>
+            <label>
+                <input type="radio" name="actionType" value="add" required> Ajouter
+            </label>
+        </fieldset>
+
+        <button type="submit">Valider</button>
+    </form>
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Dragons HandiSport. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion de la galerie - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/gallery.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = "Gestion de la galerie" %}
+    {% include "htmlType/headerAdmin.html" %}
+
+    <main>
+    <div class="galleryAdmin-container" style="margin-top: 200px;">
+            <h2>Gestion de la Galerie</h2>
+            <form action="/admin/galerie" method="post" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="image">Ajouter une image :</label>
+                    <input type="file" id="image" name="image" accept="image/*" required>
+                </div>
+                <button type="submit">Ajouter</button>
+            </form>
+
+            {% if success_message %}
+            <p class="success-message">{{ success_message }}</p>
+            {% endif %}
+
+            {% if error_message %}
+            <p class="error-message">{{ error_message }}</p>
+            {% endif %}
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Dragons HandiSport. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

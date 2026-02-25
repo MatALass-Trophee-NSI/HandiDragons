@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page d'Inscription - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/users.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = "Inscription" %}
+    {% include "htmlType/header.html" %}
+
+<div class="signup-container" style="margin-top: 200px;">
+    <h2>Inscription</h2>
+
+    {% if is_logged %}
+        <div class="connected-container">
+            <p class="error-message">{{ error_message }}</p>
+            <a href="/deconnexion">
+                <button class="disconnect-button">Se déconnecter</button>
+            </a>
+        </div>
+    {% else %}
+        <form action="/inscription" method="POST">
+            <label for="name"></label>
+            <input type="text" class="input" id="name" name="name" autocomplete="off" placeholder="Prénom" value="">
+
+            <label for="familyName"></label>
+            <input type="text" class="input" id="familyName" name="familyName" autocomplete="off" placeholder="Nom" value="">
+
+            <label for="email"></label>
+            <input type="text" class="input" id="email" name="email" autocomplete="off" placeholder="Adresse e-mail" value="">
+
+            <label for="password"></label>
+            <input type="password" class="input" id="password" name="password" autocomplete="off" placeholder="Mot de passe" value="">
+
+            <div class="language-selection">
+                <label for="language">Choisissez votre langue :</label>
+                <select id="language" name="language" class="styled-select">
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="en">🇬🇧 English</option>
+                </select>
+            </div>
+
+
+            <div class="checkbox-container">
+                <input type="checkbox" id="newsletter" name="newsletter" value=1>
+                <label for="newsletter">S'abonner à la newsletter</label>
+            </div>
+
+            <div class="checkbox-container">
+                <input type="checkbox" id="resultats" name="resultats" value=1>
+                <label for="resultats">Résultats par mail & Rappel d'avant match</label>
+            </div>
+
+            <button type="submit">S'inscrire</button>
+        </form>
+
+        {% if error_message %}
+            <p class="error-message">{{ error_message }}</p>
+        {% endif %}
+
+        <p><a href="/generateur/motdepasse" class="generate_password">Générez un mot de passe ici !</a></p>
+        <p class="login-link">Vous avez déjà un compte ? <a href="/connexion">Connectez-vous !</a></p>
+    {% endif %}
+</div>
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Dragons HandiSport. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

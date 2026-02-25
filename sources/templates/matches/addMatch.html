@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter un match - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/matches.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    {% set page_title = "Ajouter un match" %}
+    {% include "htmlType/headerAdmin.html" %}
+
+    <main class="add-match-container">
+        <form action="/admin/match/ajouter" method="post">
+
+            {% if success_message %}
+            <p class="success-message">{{ success_message }}</p>
+            {% endif %}
+
+            {% if error_message %}
+            <p class="error-message">{{ error_message }}</p>
+            {% endif %}
+
+            <fieldset>
+                <legend>Ajouter un nouveau match</legend>
+
+                <label for="team1">Équipe 1 :</label>
+                <select name="team1" required>
+                    {% for team in teams %}
+                        <option value="{{ team }}" {% if request.form["team1"] == team %} selected {% endif %}>{{ team }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="team2">Équipe 2 :</label>
+                <select name="team2" required>
+                    {% for team in teams %}
+                        <option value="{{ team }}" {% if request.form["team2"] == team %} selected {% endif %}>{{ team }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="score">Score :</label>
+                <input type="text" name="score">
+
+                <label for="date">Date :</label>
+                <input type="date" name="date" required>
+
+                <label for="startTime">Heure de début :</label>
+                <input type="time" name="startTime" required>
+
+                <label for="endTime">Heure de fin :</label>
+                <input type="time" name="endTime" required>
+
+                <label for="place">Lieu :</label>
+                <input type="text" name="place" required>
+
+                <div class="checkbox-container">
+                    <input type="checkbox" id="show" name="show" value=1>
+                    <label for="show">Afficher le match</label>
+                </div>
+
+                <button type="submit">Ajouter</button>
+            </fieldset>
+        </form>
+    </main>
+</body>
+</html>

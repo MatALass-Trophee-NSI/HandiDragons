@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter un message - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/message.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = "Ajouter un message" %}
+    {% include "htmlType/headerAdmin.html" %}
+
+    <form method="POST" class="add-message">
+        <label for="messageType">Type de message :</label>
+        <input type="text" name="messageType" id="messageType" required placeholder="Exemple: 'errorNewsNotExist'">
+
+        <label for="frenchMessageContent">Contenu du message (Francais :</label>
+        <textarea name="frenchMessageContent" rows="6" id="frenchMessageContent" required placeholder="Exemple: 'La news n'existe pas.'" style="width: 100%;"></textarea>
+
+        <label for="englishMessageContent">Contenu du message (Anglais :</label>
+        <textarea name="englishMessageContent" rows="6" id="englishMessageContent" required placeholder="Exemple: 'News doesn't exist.'" style="width: 100%;"></textarea>
+
+        <button type="submit">Ajouter le message</button>
+        {% if success_message %}
+            <p class="success-message">{{ success_message }}</p>
+        {% endif %}
+
+        {% if error_message %}
+            <p class="error-message">{{ error_message }}</p>
+        {% endif %}
+    </form>
+
+
+</body>
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Dragons HandiSport. Tous droits réservés.</p>
+        </div>
+    </footer>
+</html>

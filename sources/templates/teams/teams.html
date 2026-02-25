@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Equipes - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/teams.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = "Notre Effectif" %}
+    {% include "htmlType/header.html" %}
+
+    <main>
+        <section class="teams-container">
+            <div class="team">
+                <h3>Équipe 1</h3>
+                {% for player in team1 %}
+                    <div class="team-member">
+                        <a href="{{ url_for('teams.playerProfile', playerId=player.id) }}">
+                            {% if player.image_base64 %}
+                                <img src="data:image/jpeg;base64,{{ player.image_base64 }}" alt="{{ player.name }}" class="team-photo">
+                            {% else %}
+                                <img src="/images/Inconnu.png" alt="Image par défaut" class="team-photo">
+                            {% endif %}
+                        </a>
+                        <p class="team-name">
+                            {{ player.name }}
+                            <a href="{{ player.instagram }}" target="_blank" class="social-icon">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="{{ player.facebook }}" target="_blank" class="social-icon">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="{{ player.twitter }}" target="_blank" class="social-icon">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </p>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="team">
+                <h3>Équipe 2</h3>
+                {% for player in team2 %}
+                    <div class="team-member">
+                        <a href="{{ url_for('teams.playerProfile', playerId=player.id) }}">
+                            {% if player.image_base64 %}
+                                <img src="data:image/jpeg;base64,{{ player.image_base64 }}" alt="{{ player.name }}" class="team-photo">
+                            {% else %}
+                                <img src="/images/Inconnu.png" alt="Image par défaut" class="team-photo">
+                            {% endif %}
+                        </a>
+                        <p class="team-name">
+                            {{ player.name }}
+                            <a href="{{ player.instagram }}" target="_blank" class="social-icon">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="{{ player.facebook }}" target="_blank" class="social-icon">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="{{ player.twitter }}" target="_blank" class="social-icon">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </p>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="view-staff">
+                <a href="/staff" class="btn-staff">
+                    Voir le Staff
+                </a>
+            </div>
+
+        </section>
+    </main>
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Dragons HandiSport. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

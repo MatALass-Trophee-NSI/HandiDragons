@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil du staff - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/teams.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = staff.name  %}
+    {% include "htmlType/header.html" %}
+
+<div class="player-center-container">
+    <div class="player-profile-container">
+        <div class="player-info">
+            <h1>{{ staff.name }}</h1>
+            <p><strong>Rôle:</strong> {{ staff.role }}</p>
+            <p><strong>Date de naissance:</strong> {{ staff.formatted_birthday }} ({{ staff.age }} ans)</p>
+            <div class="social-links">
+                <a href="{{ staff.instagram }}" target="_blank">
+                    <i class="fab fa-instagram"></i> Instagram
+                </a>
+                <a href="{{ staff.facebook }}" target="_blank">
+                    <i class="fab fa-facebook"></i> Facebook
+                </a>
+                <a href="{{ staff.twitter }}" target="_blank">
+                    <i class="fab fa-twitter"></i> Twitter
+                </a>
+            </div>
+        </div>
+        <div>
+            {% if staff.image_base64 %}
+                <img src="data:image/jpeg;base64,{{ staff.image_base64 }}" alt="{{ staff.name }}" class="player-photo">
+            {% else %}
+                <p>Image non disponible</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Dragons HandiSport. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devenez Dragon - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/users.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = "DEVENEZ UN HANDI DRAGON" %}
+    {% include "htmlType/header.html" %}
+
+    <main>
+        <div class="title-container">
+            <h3 class="presentation-title">DEVENEZ UN HANDI DRAGON</h3>
+        </div>
+
+        <section class="cards-container">
+    <div class="card">
+        <img src="/static/images/dragons.jpg" alt="Je veux essayer">
+        <h4>Je veux essayer !</h4>
+        <p>Savourez les bienfaits des amandes grillées sous forme de beurre.</p>
+        {% if session.get('email') %}
+            <a href="/application" class="card-button">ACHETEZ SANS PLUS ATTENDRE</a>
+        {% else %}
+            <a href="/inscription" class="card-button">ACHETEZ SANS PLUS ATTENDRE</a>
+        {% endif %}
+    </div>
+    <div class="card">
+        <img src="/static/images/dragons.jpg" alt="Devenir Bénévole">
+        <h4>Devenir Bénévole</h4>
+        <p>Offrez-vous notre beurre de noix de cajou avec gousse de vanille et sel de mer.</p>
+        {% if session.get('email') %}
+            <a href="/application" class="card-button">ACHETEZ SANS PLUS ATTENDRE</a>
+        {% else %}
+            <a href="/inscription" class="card-button">ACHETEZ SANS PLUS ATTENDRE</a>
+        {% endif %}
+    </div>
+    <div class="card">
+        <img src="/static/images/dragons.jpg" alt="Devenir Partenaire">
+        <h4>Devenir Partenaire</h4>
+        <p>Essayez notre beurre de noisette cru avec votre pain préféré.</p>
+        {% if session.get('email') %}
+            <a href="/application" class="card-button">ACHETEZ SANS PLUS ATTENDRE</a>
+        {% else %}
+            <a href="/inscription" class="card-button">ACHETEZ SANS PLUS ATTENDRE</a>
+        {% endif %}
+    </div>
+</section>
+    </main>
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Dragons HandiSport. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

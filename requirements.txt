@@ -1,0 +1,13 @@
+flask
+flask_mail
+flask_apscheduler
+datetime
+dotenv
+locale
+string
+datetime
+pymysql
+babel
+platform
+werkzeug
+cryptography

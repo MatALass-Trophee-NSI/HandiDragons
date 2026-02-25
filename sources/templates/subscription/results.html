@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abonnement Résultats - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/subscription.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = "Gérez votre abonnement" %}
+    {% include "htmlType/header.html" %}
+
+    <div class="newsletter-Edit-container">
+        <h1>Gérer votre abonnement aux résultats hebdomadaires des matchs</h1>
+
+        {% if statut_abonnement %}
+            <p>Vous êtes actuellement <strong>abonné</strong> aux résultats hebdomadaires.</p>
+            <form method="POST">
+                <button type="submit">Se désabonner</button>
+            </form>
+        {% else %}
+            <p>Vous n'êtes pas encore abonné aux résultats hebdomadaires.</p>
+            <form method="POST">
+                <button type="submit">S'abonner</button>
+            </form>
+        {% endif %}
+    </div>
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Dragons HandiSport. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

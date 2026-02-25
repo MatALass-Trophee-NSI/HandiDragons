@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Admin - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/teams.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    {% set page_title = "Interface Teams" %}
+    {% include "htmlType/header.html" %}
+
+<main class="admin-content">
+    <h1>Bienvenue sur le tableau de bord de vos équipes</h1>
+    <p>Gérez les joueurs et les staffs !</p>
+
+    <section class="stats">
+        <div class="stat-item">
+            <h3>Joueurs</h3>
+            <p>{{ players }}</p>
+        </div>
+        <div class="stat-item">
+            <h3>Staffs</h3>
+            <p>{{ staffs }}</p>
+        </div>
+    </section>
+
+    <section class="actions">
+        <h2>Actions rapides</h2>
+        <ul>
+            <li><a href="/admin/ajouter/joueur">Ajouter un joueur</a></li>
+            <li><a href="/admin/modifier/joueur">Gérer les joueurs</a></li>
+
+            <li><a href="/admin/ajouter/staff">Ajouter un staff</a></li>
+            <li><a href="/admin/modifier/staff">Gérer les staffs</a></li>
+        </ul>
+    </section>
+</main>
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Dragons HandiSport. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>

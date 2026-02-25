@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des sponsors - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/styleAdmin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    {% set page_title = "Envoyer un email" %}
+    {% include "htmlType/header.html" %}
+
+	<main class='flex'>
+        {% if error_message %}
+            <p class="error-message">{{ error_message }}</p>
+        {% endif %}
+
+        {% if success_message %}
+            <p class="success-message">{{ success_message }}</p>
+        {% endif %}
+		<form action="/admin/envoyer/email" class='formulaire-envoi-email' method="POST" enctype="multipart/form-data">
+			<label for="destinataire">Destinataire :</label>
+			<input type="text" class="input-destinataire" id="destinataire" name="destinataire" placeholder="exemple@email.com" required>
+
+			<label for="sujet">Sujet :</label>
+			<input type="text" class="input-sujet" id="sujet" name="sujet" placeholder="Sujet de l'e-mail" required>
+
+			<label for="contenu">Message :</label>
+			<textarea class="textarea-contenu" id="contenu" name="contenu" rows="5" placeholder="Écrivez votre message ici..." required></textarea>
+
+			<label for="fichier">Joindre un fichier :</label>
+			<input type="file" class="input-fichier" name="fichier">
+
+			<button class="bouton-envoyer" type="submit">Envoyer</button>
+		</form>
+	</main>
+</body>
+</html>

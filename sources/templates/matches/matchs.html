@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page des matchs - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/matches.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    {% set page_title = "Matchs" %}
+    {% include "htmlType/header.html" %}
+
+<main class="matches-container">
+    <h2>Matchs</h2>
+
+    <section>
+        <h3>Matchs Finis</h3>
+        <div class="match-list">
+            {% for match in finished_matches %}
+            <div class="match-item">
+                <p>
+                    <strong>{{ match[1] }}</strong> vs <strong>{{ match[2] }}</strong>
+                    le <span class="date">{{ match[4] }}</span>
+                    de <span class="time">{{ match[5] }}</span>
+                    à <span class="time">{{ match[6] }}</span>
+                    : <span class="score">{{ match[3] }}</span>
+                </p>
+                <p class="place">Lieu: {{ match[7] }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Matchs Actuels -->
+    <section>
+        <h3>Matchs Actuels</h3>
+        <div class="match-list">
+            {% for match in current_matches %}
+            <div class="match-item">
+                <p>
+                    <strong>{{ match[1] }}</strong> vs <strong>{{ match[2] }}</strong>
+                    le <span class="date">{{ match[4] }}</span>
+                    de <span class="time">{{ match[5] }}</span>
+                    à <span class="time">{{ match[6] }}</span>
+                    : <span class="score">{{ match[3] }}</span>
+                </p>
+                <p class="place">Lieu: {{ match[7] }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Matchs à Venir -->
+    <section>
+        <h3>Matchs à Venir</h3>
+        <div class="match-list">
+            {% for match in upcoming_matches %}
+            <div class="match-item">
+                <p>
+                    <strong>{{ match[1] }}</strong> vs <strong>{{ match[2] }}</strong>
+                    le <span class="date">{{ match[4] }}</span>
+                    de <span class="time">{{ match[5] }}</span>
+                    à <span class="time">{{ match[6] }}</span>
+                    : <span class="score">{{ match[3] }}</span>
+                </p>
+                <p class="place">Lieu: {{ match[7] }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

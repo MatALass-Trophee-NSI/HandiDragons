@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = "Présentation" %}
+    {% include "htmlType/header.html" %}
+
+    <main>
+        <section id="presentation-rugby-xiii" class="presentation-section">
+            <div class="content-container">
+                <h1>Qu'est-ce que le Para Rugby à XIII ?</h1>
+                <p>
+                    Le <strong>para rugby à XIII</strong> est une version adaptée du rugby à XIII pour les personnes en situation de handicap. Ce sport inclusif permet à tous de participer à une activité physique intense, stratégique et conviviale, tout en respectant les valeurs fondamentales du rugby : respect, solidarité et dépassement de soi.
+                </p>
+                <p>
+                    <strong>Caractéristiques principales :</strong>
+                </p>
+                <ul>
+                    <li><strong>Accessibilité :</strong> Les joueurs utilisent des fauteuils roulants spécifiques, conçus pour offrir une maniabilité et une sécurité optimales. Le terrain et les règles sont adaptés pour garantir l'équité et la fluidité du jeu.</li>
+                    <li><strong>Esprit du jeu :</strong> Le para rugby à XIII conserve l'essence du rugby classique, avec un accent sur la coopération, la stratégie et l'intensité.</li>
+                    <li><strong>Inclusion et compétition :</strong> Ce sport favorise l'intégration des personnes en situation de handicap au sein d'une équipe soudée, avec des compétitions nationales et internationales.</li>
+                </ul>
+                <p>
+                    Ce sport est bien plus qu'une activité physique ; il s'agit d'une véritable aventure humaine, où chaque joueur peut se surpasser et vivre des moments d'exception avec ses coéquipiers.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const dropdowns = document.querySelectorAll(".dropdown-toggle");
+
+            dropdowns.forEach(function (dropdown) {
+                dropdown.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    const menu = dropdown.nextElementSibling;
+                    menu.style.display = menu.style.display === "block" ? "none" : "block";
+                });
+            });
+
+            document.addEventListener("click", function (e) {
+                dropdowns.forEach(function (dropdown) {
+                    const menu = dropdown.nextElementSibling;
+                    if (!dropdown.contains(e.target) && !menu.contains(e.target)) {
+                        menu.style.display = "none";
+                    }
+                });
+            });
+        });
+    </script>
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Dragons HandiSport. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

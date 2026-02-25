@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/users.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = "Connexion" %}
+    {% include "htmlType/header.html" %}
+
+    <div class="signup-container" style="margin-top: 200px;">
+        <h2>Connexion</h2>
+
+        {% if is_logged %}
+        <div class="connected-container">
+            <p class="error-message">{{ error_message }}</p>
+            <a href="/deconnexion">
+                <button class="disconnect-button">Se déconnecter</button>
+            </a>
+        </div>
+        {% else %}
+        <form action="/connexion" method="POST">
+            <label for="email"></label>
+            <input type="text" class="input" id="email" name="email" autocomplete="off" placeholder="Adresse e-mail" value="">
+
+            <label for="password"></label>
+            <input type="password" class="input" id="password" name="password" autocomplete="off" placeholder="Mot de passe" value="">
+
+            <button type="submit">Se connecter</button>
+
+            {% if success_message %}
+            <p class="success-message">{{ success_message }}</p>
+            {% endif %}
+
+            {% if error_message %}
+            <p class="error-message">{{ error_message }}</p>
+            {% endif %}
+
+            <p class="login-link"><a href="/motdepasse_oublie">Mot de passe oublié ?</a></p>
+            <p class="login-link">Vous n'avez pas de compte ? <a href="/inscription">Inscrivez-vous !</a></p>
+        </form>
+        {% endif %}
+    </div>
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Dragons HandiSport. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,24 @@
+<header>
+    <div class="header-container">
+        <h3 class="dragon-title">{{ page_title }}</h3>
+        <div class="logo-container">
+            <a href="/accueil">
+                <img src="/static/images/Logo.png" alt="Logo du site" class="logo">
+            </a>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <ul>
+        {% if session.get("role") == 1 or session.get("role") == 2 %}
+            <li><a href="/admin/liste/utilisateur"><i class="fas fa-users"></i> Gestion des utilisateurs</a></li>
+            <li><a href="/admin/galerie"><i class="fas fa-newspaper"></i> Gestion de la galerie</a></li>
+            <li><a href="/admin/ajouter/sponsor"><i class="fas fa-newspaper"></i> Gestion des sponsors</a></li>
+            <li><a href="/admin/messages"><i class="fas fa-newspaper"></i> Gestion des messages</a></li>
+            <li><a href="/admin/envoyer/newsletter"><i class="fas fa-newspaper"></i> Envoie de la newsletter</a></li>
+            <li><a href="/envoyerEmail"><i class="fas fa-newspaper"></i> Envoie d'email</a></li>
+            <li><a href="/deconnexion"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+        {% endif %}
+    </ul>
+</nav>

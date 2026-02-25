@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Confirmation Suppression - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/users.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body class="confirm">
+
+    <main class="body_formulaire">
+        <h1>Confirmer la suppression</h1>
+        <p>Êtes-vous sûr de vouloir supprimer l'utilisateur avec l'ID {{ utilisateurId }} ?</p>
+        <form class="formulaires" action="/admin/supprimer/utilisateur" method="POST">
+            <input type="hidden" name="ident" value="{{ utilisateurId }}">
+            <button type="submit" class="btn-confirm">Oui, supprimer</button>
+        </form>
+        <form class="formulaires" action="/admin/liste/utilisateur" method="GET">
+            <button type="submit" class="btn-cancel">Annuler</button>
+        </form>
+    </main>
+</body>
+</html>

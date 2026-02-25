@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter un joueur - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/teams.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = "Ajouter un joueur" %}
+    {% include "htmlType/header.html" %}
+
+    <main class="add-container">
+        <h1>Ajouter un nouveau joueur</h1>
+        <form action="/admin/ajouter/joueur" method="post" enctype="multipart/form-data">
+            <label for="name">Nom du Joueur :</label>
+            <input type="text" id="name" name="name" required><br>
+
+            <label for="image">Image du joueur :</label>
+            <input type="file" id="image" name="image" accept="image/*" required><br>
+
+            <label for="instagram">Lien Instagram :</label>
+            <input type="url" id="instagram" name="instagram"><br>
+
+            <label for="facebook">Lien Facebook :</label>
+            <input type="url" id="facebook" name="facebook"><br>
+
+            <label for="twitter">Lien Twitter :</label>
+            <input type="url" id="twitter" name="twitter"><br>
+
+            <label for="team">Numéro Equipe :</label>
+            <input type="text" id="team" name="team"><br>
+
+            <label for="birthday">Date de naissance :</label>
+            <input type="date" id="birthday" name="birthday" required><br>
+
+            <label for="height">Taille (en mètres) :</label>
+            <input type="number" id="height" name="height" step="0.01" required><br>
+
+            <label for="weight">Poids (en kg) :</label>
+            <input type="number" id="weight" name="weight" step="0.1" required><br>
+
+            <button type="submit">Ajouter</button>
+        </form>
+
+        {% if success_message %}
+        <p class="success-message">{{ success_message }}</p>
+        {% endif %}
+
+        {% if error_message %}
+        <p class="error-message">{{ error_message }}</p>
+        {% endif %}
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Dragons HandiSport. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

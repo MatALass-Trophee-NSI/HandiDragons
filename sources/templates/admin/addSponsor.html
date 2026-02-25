@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des matchs - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styleAdmin.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = "Gestion des sponsors" %}
+    {% include "htmlType/header.html" %}
+
+    <main class="addSponsor-container">
+        <h1>Ajouter un nouveau sponsor</h1>
+        <form action="/admin/ajouter/sponsor" method="post" enctype="multipart/form-data">
+            <label for="name">Nom du sponsor :</label>
+            <input type="text" id="name" name="name" required><br>
+
+            <label for="image">Logo du sponsor :</label>
+            <input type="file" id="image" name="image" accept="image/*" required><br>
+
+            <label for="site">Lien vers leur site :</label>
+            <input type="url" id="site" name="site"><br>
+
+            <button type="submit">Ajouter</button>
+        </form>
+    </main>
+
+</body>
+
+</html>

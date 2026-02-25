@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil edit - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/users.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = "Modifier votre profil" %}
+    {% include "htmlType/header.html" %}
+
+<div class="profile-container" style="margin-top: 100px;">
+    <h2>Modifier votre Profil</h2>
+
+    <form action="/profil/edit" method="POST">
+        <label for="name">Prénom :</label>
+        <input type="text" id="name" name="name" value="{{ session.get('name') }}" required>
+
+        <label for="familyName">familyName :</label>
+        <input type="text" id="familyName" name="familyName" value="{{ session.get('familyName') }}" required>
+
+        <label for="email">Email :</label>
+        <input type="email" id="email" name="email" value="{{ session.get('email') }}" required>
+
+        <label for="password">Nouveau Mot de Passe :</label>
+        <input type="password" id="password" name="password"
+               placeholder="Laissez vide si vous ne voulez pas changer le mot de passe">
+
+        <p><a href="/generateur/motdepasse" class="generate_password">Générez un mot de passe ici !</a></p>
+        <button type="submit">Sauvegarder les modifications</button>
+
+        {% if error_message %}
+            <p class="error-message">{{ error_message }}</p>
+        {% endif %}
+    </form>
+
+    <p class="logout-link"><a href="/profil">Retour au profil</a></p>
+</div>
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Dragons HandiSport. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>

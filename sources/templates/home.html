@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Dragons HandiSport</title>
+    <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/news.css">
+    <link rel="stylesheet" href="/static/css/subscription.css">
+    <link rel="stylesheet" href="/static/css/gallery.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+
+<body>
+    {% set page_title = "Accueil" %}
+    {% include "htmlType/header.html" %}
+
+    <div class="news-marquee">
+        <div class="marquee-content">
+            {% for news in newsList %}
+                <a href="/actualites/{{ news[0] }}" class="news-item">{{ news[1] }} &bull; </a>
+            {% endfor %}
+        </div>
+    </div>
+
+
+
+    <section class="home-gallery">
+        <h2>Les Dernières Photos de la Galerie</h2>
+        <div class="gallery-carousel">
+            {% for image in images %}
+                <div class="carousel-item">
+                    <img src="data:image/jpeg;base64,{{ image.image_base64 }}" alt="Image de la galerie" class="carousel-image">
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="newsletter-inscription">
+        <h2>Inscription à la Newsletter</h2>
+        <form action="/accueil" method="POST" class="newsletter-form">
+            <label>
+                <input type="email" name="email" placeholder="Email" required>
+            </label>
+            <button type="submit">S'inscrire</button>
+        </form>
+        {% if error_message %}
+            <p class="error">{{ error_message }}</p>
+        {% elif success_message %}
+            <p class="success">{{ success_message }}</p>
+        {% endif %}
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <h3>Nos partenaires officiels</h3>
+            <div class="sponsors-logos">
+                {% if sponsors %}
+                <ul>
+                    {% for sponsor in sponsors %}
+                    <li>
+                        {% if sponsor.logo_base64 %}
+                        <a href="{{ sponsor.link }}" target="_blank">
+                            <img src="data:image/jpeg;base64,{{ sponsor.logo_base64 }}" alt="Logo de {{ sponsor.name }}" class="sponsor-logo">
+                        </a>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p>Aucun sponsor trouvé.</p>
+                {% endif %}
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
